@@ -1,0 +1,31 @@
+name: kurallar
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  kurallar:
+    name: kurallar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dal adı ve PR başlığı kuralları
+        env:
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          branch_re='^(feature|fix|chore)/CU-[A-Za-z0-9]+-[a-z0-9-]+$'
+          title_re='^(feat|fix|chore|docs|test|refactor|ci): [^[:upper:][:space:]].*[^.]$'
+          fail=0
+          if [[ ! "$BRANCH" =~ $branch_re ]]; then
+            echo "::error::Dal adı kurala uymuyor: $BRANCH (beklenen: feature/CU-101-kisa-ad)"
+            fail=1
+          fi
+          if [[ ! "$TITLE" =~ $title_re ]]; then
+            echo "::error::PR başlığı kurala uymuyor: $TITLE (beklenen: feat: küçük harfle başlayan açıklama, sonda nokta yok)"
+            fail=1
+          fi
+          exit $fail
