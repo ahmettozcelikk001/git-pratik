@@ -1,0 +1,1 @@
+Yusuf - git ogreniyorum
