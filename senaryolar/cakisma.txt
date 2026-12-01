@@ -1,3 +1,3 @@
 # Takım bilgi kartı
-Slogan: (henüz yazılmadı)
+Slogan: Küçük adımlar, temiz geçmiş
 Hedef: Git öğrenmek
